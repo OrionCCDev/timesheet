@@ -26,15 +26,23 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('timesheets.index') }}">Timesheets</a>
                     </li>
-                    @if(auth()->user()->isLogisticManager())
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('vehicles.index') }}">Vehicles</a>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('suppliers.index') }}">Suppliers</a>
+                    </li>
+                    @if(auth()->user()->isLogisticManager())
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('projects.index') }}">Projects</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="{{ route('reports.index') }}">Reports</a>
+                    </li>
+                    @endif
+                    @if(auth()->user()->isDocumentController())
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('dc.reports') }}">My Reports</a>
                     </li>
                     @endif
                 </ul>

@@ -34,23 +34,23 @@ class VehicleController extends Controller
 
     public function create()
     {
-        // Only Logistic Manager can create vehicles
-        if (!auth()->user()->isLogisticManager()) {
-            abort(403, 'Only Logistic Manager can create vehicles.');
+        // Logistic Manager and Document Controller can create vehicles
+        if (!auth()->user()->isLogisticManager() && !auth()->user()->isDocumentController()) {
+            abort(403, 'Only Logistic Manager and Document Controller can create vehicles.');
         }
 
         $suppliers = Cache::remember('suppliers_active', 300, function () {
             return Supplier::where('is_active', true)->get();
         });
-        
+
         return view('vehicles.create', compact('suppliers'));
     }
 
     public function store(Request $request)
     {
-        // Only Logistic Manager can store vehicles
-        if (!auth()->user()->isLogisticManager()) {
-            abort(403, 'Only Logistic Manager can create vehicles.');
+        // Logistic Manager and Document Controller can store vehicles
+        if (!auth()->user()->isLogisticManager() && !auth()->user()->isDocumentController()) {
+            abort(403, 'Only Logistic Manager and Document Controller can create vehicles.');
         }
 
         $validated = $request->validate([
@@ -65,11 +65,11 @@ class VehicleController extends Controller
             'last_maintenance_date' => 'nullable|date',
             'next_maintenance_date' => 'nullable|date|after:last_maintenance_date',
         ]);
-        
+
         Vehicle::create($validated);
         Cache::forget('vehicles_list');
         Cache::forget('vehicles_available');
-        
+
         return redirect()->route('vehicles.index')->with('success', 'Vehicle created successfully.');
     }
 
